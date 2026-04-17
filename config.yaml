@@ -1,0 +1,32 @@
+# moon_cot configuration
+# Override any key with an environment variable of the same name (uppercased).
+
+llm:
+  backend: ollama              # "ollama" | "gemini"
+  ollama_model: llama3.2       # pulled model name for Ollama
+  ollama_base_url: http://localhost:11434
+  gemini_model: gemini-2.5-flash
+  temperature: 0.1
+  timeout_s: 120
+
+pipeline:
+  max_iterations: 5
+  ocr_threshold: 150           # min chars/page before Tesseract fallback
+  ocr_language: por            # Tesseract language code
+
+schema:
+  mode: hybrid                 # "auto" | "seed" | "hybrid"
+  # auto   = LLM discovers all fields from scratch
+  # seed   = use provided seed_schema only
+  # hybrid = LLM extends a provided seed_schema
+
+quantum:
+  enabled: true
+  device: default.qubit        # "default.qubit" | "ibm_kyoto" | any IBM backend
+  ibm_backend: ibm_kyoto
+  # IBM token is read from env IBM_QUANTUM_TOKEN
+  n_grover_iterations: auto    # "auto" computes floor(pi/4 * sqrt(N/M))
+
+logging:
+  level: INFO
+  verbose: false

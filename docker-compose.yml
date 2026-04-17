@@ -1,0 +1,41 @@
+services:
+  moon-cot:
+    build: .
+    image: moon-cot:latest
+    volumes:
+      # Mount your PDFs here:  -v /path/to/pdfs:/data/pdfs
+      - ./data:/data
+      # Mount the existing Moon/dataprep for GeminiAdapter + OCR fallback
+      - /home/v/Desktop/Moon/dataprep:/dataprep:ro
+    environment:
+      # Ollama: container talks to the host's Ollama instance
+      OLLAMA_BASE_URL: http://host-gateway:11434
+      # IBM Quantum (optional)
+      IBM_QUANTUM_TOKEN: ${IBM_QUANTUM_TOKEN:-}
+      # Point code to mounted dataprep
+      MOON_DATAPREP_PATH: /dataprep
+    # Lets the container reach host services (Ollama on localhost:11434)
+    extra_hosts:
+      - "host-gateway:host-gateway"
+    # Override CMD for one-shot pdf extraction:
+    # docker compose run moon-cot python run.py --pdf /data/pdfs/doc.pdf
+    command: python -m pytest tests/ -v --tb=short
+
+  # Optional: spin up Ollama inside Docker (GPU passthrough)
+  # Uncomment if you prefer Ollama containerised instead of on the host
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   ports:
+  #     - "11434:11434"
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: all
+  #             capabilities: [gpu]
+
+# volumes:
+#   ollama_data:

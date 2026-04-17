@@ -1,0 +1,31 @@
+# Moon v2 — Generic Chain-of-Thought PDF→JSON pipeline
+# Core
+pymupdf>=1.24.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+tenacity>=8.2.0
+requests>=2.31.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Google Gemini (optional — for GeminiAdapter)
+google-genai>=1.0.0
+
+# Quantum — pinned for compatibility
+# pennylane-qiskit 0.44 needs qiskit>=2.0,<=2.2.2 and qiskit-aer~=0.17.2
+pennylane==0.44.0
+pennylane-qiskit==0.44.0
+qiskit==2.2.2
+qiskit-aer==0.17.2
+# ibm-runtime: let pip pick a version compatible with qiskit 2.2.2
+qiskit-ibm-runtime
+# pennylane 0.44 needs gast (via diastatic-malt) — pin explicitly
+gast>=0.5.4
+
+# Benchmark / data
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Dev / test
+pytest>=7.4.0
+black>=23.12.0
